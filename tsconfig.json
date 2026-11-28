@@ -1,0 +1,21 @@
+{
+  // Solo para revisar tipos (`npm run tipos`). Node 24 ejecuta los .ts directo,
+  // quitando los tipos: por eso solo se admite sintaxis que se puede borrar
+  // (nada de enum, namespace ni propiedades en el constructor).
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2024", "DOM"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

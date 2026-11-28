@@ -1,0 +1,75 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Configuración del robot de subidas.
+# Copia este archivo como «robot.toml» en la misma carpeta y llénalo.
+# Lo que va entre comillas es texto; los números y true/false van sin comillas.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[robot]
+# Dónde guarda el robot su bitácora, sesiones, token de Google, caché,
+# evidencias e informes. Vacío = %LOCALAPPDATA%\RobotSubidas
+datos = ""
+
+[google]
+# El JSON de la credencial OAuth «Aplicación de escritorio» bajado de Google Cloud.
+# Vacío = <datos>\credenciales.json
+credenciales = ""
+# Solo si se usa una cuenta de servicio en lugar de tu cuenta (ver README).
+cuenta_de_servicio = ""
+
+[origen]
+tipo = "drive"                 # "drive" (Google Drive) o "carpeta" (una carpeta del PC)
+# Enlace de la carpeta de Drive (o su ID). Se recorren también sus subcarpetas.
+carpeta = "https://drive.google.com/drive/folders/PEGA_AQUI_EL_ID"
+# Los documentos nativos de Google (Docs, Sheets) no son un archivo: true = exportarlos a PDF.
+exportar_documentos_de_google = false
+
+[hoja]
+tipo = "google"                # "google" (Google Sheets) o "csv"
+hoja = "https://docs.google.com/spreadsheets/d/PEGA_AQUI_EL_ID/edit"
+pestana = "Hoja 1"
+fila_encabezado = 1
+# La columna que dice qué archivo va en cada fila.
+columna_llave = "NOMBRE ARCHIVO"
+# "archivo": se cruza por el nombre del archivo · "ruta": por carpeta/archivo
+llave = "archivo"
+ignorar_extension = true       # «ACTA_01» en la hoja cruza con «ACTA_01.pdf» en Drive
+# Las columnas que escribe el robot (si no existen, las crea al final del encabezado).
+columna_id = "ID PLATAFORMA"
+columna_estado = "ESTADO ROBOT"
+columna_fecha = "FECHA SUBIDA"
+
+[plataforma]
+# El archivo de la receta en src\plataformas\ (sin el .ts). «falsa» es la de prueba.
+receta = "falsa"
+url = ""                       # solo para la plataforma de prueba
+modo = "auto"                  # "auto" (directo si la receta lo trae), "directo" o "ventanas"
+
+[ventanas]
+abrir = 4                      # cuántas ventanas abre «robot iniciar»
+minimo = 2                     # modo ventanas: nunca menos de estas trabajando
+maximo = 8                     # ... ni más de estas
+visibles = true
+
+[directo]
+minimo = 2                     # modo directo: envíos simultáneos en total
+maximo = 12
+por_sesion = 4                 # tope de envíos simultáneos por cada sesión abierta
+
+[auditor]
+margen_de_error = 0.02         # certifica que menos del 2 % puede estar mal (95 % de confianza)
+muestra_por_bloque = 5         # de cada 180 subidos sin verificar, cuántos se reconsultan
+muestra_de_cierre = 100
+alarma_de_fallas = 0.05        # pausa si falla más del 5 % de los últimos 50 archivos
+
+[tarifa]
+archivos_por_bloque = 180
+valor_por_bloque = 50000       # pesos colombianos
+
+[corte]
+tipo = "quincena"              # "quincena", "mes" o "desde_fecha"
+desde = ""                     # AAAA-MM-DD, solo con "desde_fecha"
+
+[pc]
+cpu_maxima = 80                # por encima, el robot pone ventanas en reposo
+memoria_minima_mb = 1024       # el robot no abre una ventana si queda menos que esto libre
+descargas_simultaneas = 4

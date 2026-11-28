@@ -1,0 +1,26 @@
+{
+  "name": "robot-subidas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sube archivos de Google Drive a una plataforma web y escribe el ID que devuelve en Google Sheets, con auditor y conteo en vivo.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "robot": "node --disable-warning=ExperimentalWarning src/cli.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "tipos": "tsc --noEmit -p tsconfig.json",
+    "demo": "node --disable-warning=ExperimentalWarning src/cli.ts demo"
+  },
+  "dependencies": {
+    "google-auth-library": "11.3.4",
+    "node-html-parser": "7.1.0",
+    "playwright-core": "1.65.1",
+    "smol-toml": "1.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

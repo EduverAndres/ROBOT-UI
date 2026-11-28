@@ -1,0 +1,17 @@
+node_modules/
+
+# Configuración de cada equipo (lleva IDs de la hoja y de Drive)
+robot.toml
+
+# Nada de esto va al repositorio: sesiones, tokens, bitácora, evidencias, caché
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+sesiones/
+evidencias/
+cache/
+aprendido/
+informes/
+credenciales*.json
+token*.json
+*.har
